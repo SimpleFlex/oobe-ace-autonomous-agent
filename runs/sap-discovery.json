@@ -1,0 +1,21 @@
+{
+  "rpcUrl": "https://staging.oobeprotocol.ai:8080/rpc?api_key=***",
+  "sapProgramId": "SAPpUhsWLJG1FfkGRcXagEDMrMsWGjbky7AyhGpFETZ",
+  "rpcFallback": {
+    "message": "failed to get accounts owned by program SAPpUhsWLJG1FfkGRcXagEDMrMsWGjbky7AyhGpFETZ: Internal error",
+    "code": -32603,
+    "data": {
+      "error": "The operation was aborted due to timeout"
+    },
+    "version": {
+      "feature-set": 3718597879,
+      "solana-core": "4.0.0"
+    },
+    "slot": 423501998
+  },
+  "scannedAccounts": 0,
+  "parsedAgents": 0,
+  "aceLikeAgents": [],
+  "sampleAgents": [],
+  "timestamp": "2026-06-01T02:32:58.669Z"
+}

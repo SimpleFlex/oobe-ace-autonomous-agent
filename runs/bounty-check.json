@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "checks": [
+    {
+      "requirement": "SAP mainnet RPC configured",
+      "ok": true,
+      "detail": "https://us-1-mainnet.oobeprotocol.ai/rpc?api_key=***"
+    },
+    {
+      "requirement": "SAP agent registered",
+      "ok": false,
+      "detail": "missing runs/sap-registration.json"
+    },
+    {
+      "requirement": "SAP discovery evidence exists",
+      "ok": true,
+      "detail": "fallback recorded at slot 423501998"
+    },
+    {
+      "requirement": "Ace workflow ran",
+      "ok": true,
+      "detail": "2026-06-01T02:59:06.022315+00:00"
+    },
+    {
+      "requirement": "3 distinct Ace services used",
+      "ok": true,
+      "detail": "search.google, openai.chat.completions.create, images.generate"
+    },
+    {
+      "requirement": "x402 payment mode",
+      "ok": false,
+      "detail": "token"
+    },
+    {
+      "requirement": "Solana signer configured for x402",
+      "ok": true,
+      "detail": "SOLANA_PRIVATE_KEY_BASE58 is set"
+    }
+  ],
+  "nextRequired": [
+    "SAP agent registered",
+    "x402 payment mode"
+  ],
+  "timestamp": "2026-06-01T16:44:07.768Z"
+}

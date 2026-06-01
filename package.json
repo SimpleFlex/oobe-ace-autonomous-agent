@@ -1,0 +1,27 @@
+{
+  "name": "oobe-ace-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sap:register": "tsx src/register-sap-agent.ts",
+    "sap:discover": "tsx src/discover-sap-tools.ts",
+    "ace:run": ".\\uv.exe run --with-requirements requirements.txt python src/ace_workflow.py",
+    "demo": ".\\uv.exe run python -m http.server 8787",
+    "bounty:check": "tsx src/check-bounty.ts",
+    "bounty:run": "npm run sap:discover && npm run ace:run && npm run bounty:check"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@solana/web3.js": "^1.98.0",
+    "@oobe-protocol-labs/synapse-sap-sdk": "^0.17.0",
+    "bs58": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.2.0",
+    "@types/node": "^22.10.0"
+  }
+}

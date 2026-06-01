@@ -1,0 +1,10 @@
+.env
+keys/
+runs/
+node_modules/
+.venv/
+dist/
+__pycache__/
+uv.exe
+uvw.exe
+uvx.exe

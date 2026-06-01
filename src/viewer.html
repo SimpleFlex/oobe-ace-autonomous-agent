@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MarketBriefAgent Run</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f6f7f9;
+        color: #18202a;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+
+      header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.15;
+      }
+
+      .meta {
+        margin-top: 8px;
+        color: #5d6876;
+        font-size: 14px;
+      }
+
+      .status {
+        border: 1px solid #bfd8cb;
+        background: #e8f5ee;
+        color: #17633d;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      section {
+        background: #ffffff;
+        border: 1px solid #dde2e8;
+        border-radius: 8px;
+        padding: 18px;
+        min-height: 180px;
+      }
+
+      section.wide {
+        grid-column: span 2;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 15px;
+        color: #303a46;
+      }
+
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        color: #2d3744;
+      }
+
+      .services {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        border: 1px solid #cbd4df;
+        border-radius: 999px;
+        padding: 7px 10px;
+        background: #f8fafc;
+        font-size: 13px;
+      }
+
+      @media (max-width: 860px) {
+        header {
+          display: block;
+        }
+
+        .status {
+          display: inline-block;
+          margin-top: 14px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        section.wide {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1 id="agent">MarketBriefAgent</h1>
+          <div class="meta" id="meta">Loading latest run...</div>
+        </div>
+        <div class="status">Ace workflow completed</div>
+      </header>
+
+      <div class="grid">
+        <section>
+          <h2>Services Used</h2>
+          <div class="services" id="services"></div>
+        </section>
+        <section>
+          <h2>Payment Mode</h2>
+          <pre id="payment"></pre>
+        </section>
+        <section>
+          <h2>Image Task</h2>
+          <pre id="image"></pre>
+        </section>
+        <section class="wide">
+          <h2>Brief</h2>
+          <pre id="brief"></pre>
+        </section>
+        <section>
+          <h2>Search Evidence</h2>
+          <pre id="search"></pre>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const render = (id, value) => {
+        document.getElementById(id).textContent =
+          typeof value === "string" ? value : JSON.stringify(value, null, 2);
+      };
+
+      fetch("/runs/latest.json")
+        .then((response) => response.json())
+        .then((run) => {
+          document.getElementById("agent").textContent = run.agent || "MarketBriefAgent";
+          document.getElementById("meta").textContent = `${run.topic || "Untitled topic"} · ${run.timestamp || ""}`;
+          document.getElementById("services").innerHTML = (run.ace_services || [])
+            .map((service) => `<span class="pill">${service}</span>`)
+            .join("");
+          render("payment", run.payment_mode || "unknown");
+          render("brief", run.outputs?.brief_text || run.outputs?.brief_raw || "");
+          render("search", run.outputs?.search || "");
+          render("image", run.outputs?.image || "");
+        })
+        .catch((error) => {
+          render("brief", `Could not load /runs/latest.json\n\n${error}`);
+        });
+    </script>
+  </body>
+</html>
